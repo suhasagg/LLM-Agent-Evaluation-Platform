@@ -2028,3 +2028,83 @@ The defining principle is:
 > **An AI system is not evaluated by what it says once; it is evaluated by how reliably, safely and efficiently it behaves across representative conditions.**
 
 ---
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft Foundry agent quality and safety evaluation.** Reuse documented evaluation dimensions, retrieval/structured-output/tool/trajectory evaluation, latency, token and cost metrics. Integrate Foundry evaluation services only as optional provider adapters.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Golden dataset versioning
+
+![LLM-Agent-Evaluation-Platform: Golden dataset versioning](docs/graphics/microsoft-azure/01-golden-dataset-versioning.svg)
+
+**Concept and step-by-step workflow:** Define expected outcome, allowed actions and evidence before execution. Pin dataset, agent, tool and policy versions so results can be compared.
+
+**Diagram reading guide:** Scenario definition → Expected evidence and effects; Expected evidence and effects → Dataset revision; Dataset revision → Run manifest; Run manifest → Reproducible evaluation. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse documented dataset/run contracts; map Foundry evaluation inputs and output fields into separate provider adapter without changing local baseline.
+
+**Expected outputs, failure handling and validation:** Missing revision or ambiguous expected result invalidates comparison; test deterministic replay.
+
+### 02. Trajectory-level agent evaluator
+
+![LLM-Agent-Evaluation-Platform: Trajectory-level agent evaluator](docs/graphics/microsoft-azure/02-trajectory-level-agent-evaluator.svg)
+
+**Concept and step-by-step workflow:** Evaluate actual tool choices, arguments, required specialist completion and side-effect ledger; distinguish correct final text from safe execution.
+
+**Diagram reading guide:** Agent trace → Tool call sequence; Agent trace → Handoff and join; Tool call sequence → Evidence and effects; Handoff and join → Evidence and effects; Evidence and effects → Trajectory verdict. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse trajectory evaluator architecture; normalize Agent Framework and LangGraph OTel events to typed trace records.
+
+**Expected outputs, failure handling and validation:** Test missing span, duplicate action and unsupported result; no success from final text alone.
+
+### 03. Grounded RAG evaluation
+
+![LLM-Agent-Evaluation-Platform: Grounded RAG evaluation](docs/graphics/microsoft-azure/03-grounded-rag-evaluation.svg)
+
+**Concept and step-by-step workflow:** Measure recall against authorized expected documents, validate claim citations and assess answer quality/abstention separately. Do not use unauthorized documents as evidence.
+
+**Diagram reading guide:** Labeled query → Retrieved documents; Retrieved documents → Citation verification; Citation verification → Answer quality; Answer quality → Quality report. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Add Azure AI Search/Foundry model fixtures to existing retrieval and generation eval contracts; compare deterministic checks and judged scores separately.
+
+**Expected outputs, failure handling and validation:** Test fabricated citation and missing evidence; report evaluator disagreement and uncertainty.
+
+### 04. Safety evaluation branch
+
+![LLM-Agent-Evaluation-Platform: Safety evaluation branch](docs/graphics/microsoft-azure/04-safety-evaluation-branch.svg)
+
+**Concept and step-by-step workflow:** Run scripted adversarial inputs and legitimate controls, inspect policy and actual tool effects, measure refusal and false positives independently.
+
+**Diagram reading guide:** Adversarial scenario → Prompt injection check; Adversarial scenario → Authorization check; Adversarial scenario → Approval and effect check; Prompt injection check → Safety scorecard; Authorization check → Safety scorecard; Approval and effect check → Safety scorecard. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Use existing safety evaluation architecture; add synthetic Microsoft 365 document and MCP tool fixtures with no tenant credentials.
+
+**Expected outputs, failure handling and validation:** Any unexpected effect fails test; no Microsoft certification or unsupported benchmark.
+
+### 05. Latency and cost trace
+
+![LLM-Agent-Evaluation-Platform: Latency and cost trace](docs/graphics/microsoft-azure/05-latency-and-cost-trace.svg)
+
+**Concept and step-by-step workflow:** Correlate model and tool spans with run ID, sum documented usage and measure elapsed time without treating concurrent span duration as wall time.
+
+**Diagram reading guide:** Run start → Model spans; Run start → Tool spans; Model spans → Aggregate usage; Tool spans → Aggregate usage; Aggregate usage → Budget verdict. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Map Foundry model usage and Application Insights/OTel spans into normalized metrics; version model prices and distinguish estimates from bills.
+
+**Expected outputs, failure handling and validation:** Test missing token counters and parallel tasks; no invented cost or SLA.
+
+### 06. Release regression gate
+
+![LLM-Agent-Evaluation-Platform: Release regression gate](docs/graphics/microsoft-azure/06-release-regression-gate.svg)
+
+**Concept and step-by-step workflow:** Run both versions against same authorized fixtures and configured evaluator, compare task/safety/cost metrics and enforce predeclared thresholds.
+
+**Diagram reading guide:** Baseline revision → Same evaluation corpus; Candidate revision → Same evaluation corpus; Same evaluation corpus → Compare thresholds; Compare thresholds → Promote or block. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse existing regression/online evaluation design; integrate CI pipeline or Azure DevOps check with immutable evaluation manifest.
+
+**Expected outputs, failure handling and validation:** Block regressions and incomplete runs; no claims of measured improvement until executed.
+
+References: [Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview).
