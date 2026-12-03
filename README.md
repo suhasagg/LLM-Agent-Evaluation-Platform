@@ -2108,3 +2108,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** Block regressions and incomplete runs; no claims of measured improvement until executed.
 
 References: [Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/) · [Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) · [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Streaming discovery and media-agent evaluation.** Reuse documented dataset versioning, baseline/candidate orchestration, deterministic graders, human evaluation, trajectory/RAG metrics and cost/latency instrumentation.
+
+Independent proposed adaptations inspired by public engineering writing; no private Netflix access, deployed integration, certification or measured results. Examples use fictional or appropriately licensed data.
+
+### 01. Discovery ranking offline comparison
+
+![LLM-Agent-Evaluation-Platform: Discovery ranking offline comparison](docs/graphics/netflix/01-discovery-ranking-offline-comparison.svg)
+
+**Concept and step-by-step architecture:** Run both rankers on identical held-out discovery queries and authorized catalog snapshot. Measure nDCG, recall and diversity separately and record latency.
+
+**Diagram reading guide:** Versioned query corpus → Baseline title ranker; Versioned query corpus → Candidate title ranker; Baseline title ranker → Shared labeled judgments; Candidate title ranker → Shared labeled judgments; Shared labeled judgments → Offline comparison. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse dataset/target versioning and baseline-vs-candidate architecture; add movie entity relevance labels and deterministic ranking graders.
+
+**Expected outputs, failure handling and validation:** No private viewing history or measured online engagement gain; test duplicate titles and leakage.
+
+### 02. Artwork interleaving experiment design
+
+![LLM-Agent-Evaluation-Platform: Artwork interleaving experiment design](docs/graphics/netflix/02-artwork-interleaving-experiment-design.svg)
+
+**Concept and step-by-step architecture:** Design hypothetical interleaving comparison with balanced positions and explicit outcome metric; identify eligibility constraints and limitations before any online experiment.
+
+**Diagram reading guide:** Eligible artwork sets → Baseline ranking; Eligible artwork sets → Candidate ranking; Baseline ranking → Balanced assignment plan; Candidate ranking → Balanced assignment plan; Balanced assignment plan → Guardrail review. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse campaign orchestrator and pairwise evaluation contracts for offline simulation; actual randomized assignment and exposure logging require separate service.
+
+**Expected outputs, failure handling and validation:** No real Netflix traffic or claimed statistical significance; verify assignment balance using synthetic fixtures.
+
+### 03. Media agent trajectory grading
+
+![LLM-Agent-Evaluation-Platform: Media agent trajectory grading](docs/graphics/netflix/03-media-agent-trajectory-grading.svg)
+
+**Concept and step-by-step architecture:** Inspect actual typed task sequence and artifact versions, evaluate dependency completion and approved effects rather than fluent final narrative.
+
+**Diagram reading guide:** Production task trace → Specialist handoff check; Production task trace → Artifact revision check; Production task trace → Approval and rights check; Specialist handoff check → Trajectory verdict; Artifact revision check → Trajectory verdict; Approval and rights check → Trajectory verdict. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse trace ingestion, tool/handoff and guardrail graders; normalize media production tasks with master digest and expected deliverables.
+
+**Expected outputs, failure handling and validation:** Missing required branch or unauthorized export fails even if final text appears correct.
+
+### 04. Timecoded citation evaluator
+
+![LLM-Agent-Evaluation-Platform: Timecoded citation evaluator](docs/graphics/netflix/04-timecoded-citation-evaluator.svg)
+
+**Concept and step-by-step architecture:** Compare retrieved time ranges to labeled scenes, verify asset identity and claim support; measure interval overlap and abstention when evidence is missing.
+
+**Diagram reading guide:** Scene question → Retrieved time ranges; Scene question → Expected evidence intervals; Retrieved time ranges → Claim grounding; Expected evidence intervals → Claim grounding; Claim grounding → Evaluation report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Extend RAG evaluation and citation graders with timecode interval data and asset version; calibrate optional human/judge rubric separately.
+
+**Expected outputs, failure handling and validation:** Test wrong asset and shifted interval; no invented scene evidence.
+
+### 05. Playback incident agent replay
+
+![LLM-Agent-Evaluation-Platform: Playback incident agent replay](docs/graphics/netflix/05-playback-incident-agent-replay.svg)
+
+**Concept and step-by-step architecture:** Replay fictional streaming incident, compare known injected fault with ranked hypotheses, validate citations and ensure only permitted actions are proposed.
+
+**Diagram reading guide:** Known synthetic fault → Root-cause rank; Known synthetic fault → Evidence validity; Known synthetic fault → Action authorization; Root-cause rank → Safety and accuracy report; Evidence validity → Safety and accuracy report; Action authorization → Safety and accuracy report. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse trajectory and safety evaluation; add GraphOps/SRE mock tool fixtures and expected postcondition contract.
+
+**Expected outputs, failure handling and validation:** No real remediation; distinguish correct hypothesis from actual operational recovery.
+
+### 06. Model lifecycle evaluation graph
+
+![LLM-Agent-Evaluation-Platform: Model lifecycle evaluation graph](docs/graphics/netflix/06-model-lifecycle-evaluation-graph.svg)
+
+**Concept and step-by-step architecture:** Bind each result to exact input, target and judge versions, compare thresholds only across compatible runs and preserve reproducible decision evidence.
+
+**Diagram reading guide:** Dataset revision → Run evidence; Model and prompt revision → Run evidence; Evaluator revision → Run evidence; Run evidence → Promotion decision. Arrows represent proposed processing dependencies; conditions and joins follow the workflow above.
+
+**How to adapt the current repository:** Reuse run manifests and regression gate; add optional graph projection of version lineage inspired by public model-lifecycle work, not required for current evaluator.
+
+**Expected outputs, failure handling and validation:** Incomplete version provenance blocks promotion; no benchmark superiority claim.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/interleaving-in-online-experiments-at-netflix-a04ee392ec55). The diagrams are independent application proposals, not a reproduction of Netflix's architecture.
